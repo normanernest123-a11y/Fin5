@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinAssist AI | AI Bookkeeping South Africa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3a5f, #2e7d32);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #2e7d32;
+        }
+
+        .btn-outline {
+            border: 2px solid #2e7d32;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2e7d32;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 24px 40px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #f1f5f9 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1e3a5f, #2e7d32);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1e3a5f;
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #2e7d32;
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #2e7d32;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+            padding: 0 16px;
+        }
+
+        .features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .upload-area {
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #2e7d32;
+            background: #f0fdf4;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .transactions-table {
+            background: white;
+            border-radius: 16px;
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        /* Auth */
+        .auth-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 24px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .disclaimer {
+            font-size: 0.7rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .nav-container { flex-direction: column; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showSection('home')">📊 FinAssist AI</div>
+            <div class="nav-links">
+                <a onclick="showSection('home')">Home</a>
+                <a onclick="showSection('pricing')">Pricing</a>
+                <a onclick="showSection('about')">About</a>
+                <a id="dashboardLink" onclick="showSection('dashboard')" style="display:none;">Dashboard</a>
+                <a id="authLink" onclick="showSection('auth')">Sign In</a>
+                <a id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <div id="homeSection">
+        <div class="hero">
+            <h1>AI-Assisted Bookkeeping<br>for South African Businesses</h1>
+            <p>Upload receipts. Our AI categorizes them instantly. From R750/month.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showSection('pricing')">Get Started →</button>
+                <button class="btn-secondary" onclick="showSection('about')">Learn More ↓</button>
+            </div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="pricing-card" style="cursor:default;">
+                    <div style="font-size: 2.5rem;">📤</div>
+                    <h3>1. Upload</h3>
+                    <p>Upload receipts, invoices, and bank statements.</p>
+                </div>
+                <div class="pricing-card" style="cursor:default;">
+                    <div style="font-size: 2.5rem;">🤖</div>
+                    <h3>2. AI Processing</h3>
+                    <p>AI extracts date, amount, merchant, and category.</p>
+                </div>
+                <div class="pricing-card" style="cursor:default;">
+                    <div style="font-size: 2.5rem;">📊</div>
+                    <h3>3. Organized Books</h3>
+                    <p>Get clean, organized books monthly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricingSection" style="display:none;">
+        <div class="container">
+            <h2 class="section-title">Simple Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Starter</div>
+                    <div class="price">R750 <span>/month</span></div>
+                    <ul class="features">
+                        <li>Up to 100 transactions</li>
+                        <li>Monthly reports</li>
+                        <li>Email support</li>
+                    </ul>
+                    <button class="btn-primary" onclick="signupFromPricing('starter')">Start Free Trial</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-name">Growth</div>
+                    <div class="price">R1,500 <span>/month</span></div>
+                    <ul class="features">
+                        <li>Up to 300 transactions</li>
+                        <li>Weekly reports</li>
+                        <li>WhatsApp support</li>
+                    </ul>
+                    <button class="btn-primary" onclick="signupFromPricing('growth')">Start Free Trial</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Premium</div>
+                    <div class="price">R3,000 <span>/month</span></div>
+                    <ul class="features">
+                        <li>Unlimited transactions</li>
+                        <li>Daily updates</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <button class="btn-primary" onclick="signupFromPricing('premium')">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="aboutSection" style="display:none;">
+        <div class="container">
+            <div style="max-width:800px;margin:0 auto;background:white;border-radius:24px;padding:40px;">
+                <h2 style="color:#1e3a5f;">About FinAssist AI</h2>
+                <p style="margin:16px 0;">FinAssist AI helps South African small business owners organize their receipts using artificial intelligence.</p>
+                <p style="margin:16px 0;"><strong>I am not an accountant — I'm a bookkeeper.</strong> You'll still need a registered practitioner for tax filings.</p>
+                <div style="background:#f1f5f9;padding:16px;border-radius:12px;">
+                    <p style="font-size:0.85rem;">⚠️ <strong>Legal Disclaimer:</strong> FinAssist AI is not a registered accounting firm. We provide bookkeeping only. Tax filings require a registered practitioner.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Section -->
+    <div id="authSection" style="display:none;">
+        <div class="container">
+            <div class="auth-container">
+                <div style="display:flex;gap:8px;margin-bottom:24px;">
+                    <button class="tab active" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+                <div id="loginForm">
+                    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+                    <button class="btn-primary" style="width:100%;" onclick="login()">Sign In</button>
+                </div>
+                <div id="signupForm" style="display:none;">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="Thabo Nkosi"></div>
+                    <div class="form-group"><label>Business Name</label><input type="text" id="signupBusiness" placeholder="Thabo's Plumbing"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="you@example.com"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="••••••••"></div>
+                    <button class="btn-primary" style="width:100%;" onclick="signup()">Create Free Account</button>
+                </div>
+                <p style="text-align:center;margin-top:20px;font-size:0.8rem;">7-day free trial. No charge until trial ends.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" style="display:none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="clientName">Client</span>!</h2>
+                <p id="planInfo">Your plan: Starter · 7-day free trial</p>
+            </div>
+            <div class="tabs">
+                <div class="tab active" onclick="switchDashboardTab('upload')">Upload Receipts</div>
+                <div class="tab" onclick="switchDashboardTab('transactions')">Transactions</div>
+            </div>
+            <div id="uploadTab">
+                <div class="upload-area" onclick="document.getElementById('receiptFile').click()">
+                    📎 Tap to upload receipts<br><small>JPG, PNG, PDF</small>
+                </div>
+                <input type="file" id="receiptFile" class="file-input" accept="image/jpeg,image/png,image/jpg,application/pdf" multiple onchange="uploadReceipts(this.files)">
+                <div id="uploadStatus"></div>
+            </div>
+            <div id="transactionsTab" style="display:none;">
+                <div class="transactions-table">
+                    <table>
+                        <thead><tr><th>Date</th><th>Merchant</th><th>Amount</th><th>VAT</th><th>Category</th><th>Status</th></tr></thead>
+                        <tbody id="transactionsBody"><tr><td colspan="6" style="text-align:center;">No transactions yet. Upload some receipts!</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="disclaimer">
+            <p>FinAssist AI provides bookkeeping only. Tax filings require a registered practitioner.</p>
+            <p>© 2026 FinAssist AI</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // CONFIGURATION - CORRECT GEMINI API
+        // ============================================================
+        const API_KEY = 'AIzaSyBiKVWxGyQK5CJq-oyqOKntLsCLNGTkO6A';
+        
+        // CORRECT model name (gemini-1.5-pro works, gemini-2.0-flash-exp also works)
+        const GEMINI_MODEL = 'gemini-1.5-pro';
+        
+        // ============================================================
+        // STATE
+        // ============================================================
+        let currentUser = null;
+        let userTransactions = [];
+        
+        // ============================================================
+        // STORAGE
+        // ============================================================
+        function loadData() {
+            const savedUser = localStorage.getItem('finassist_user');
+            if (savedUser) currentUser = JSON.parse(savedUser);
+            const saved = localStorage.getItem('finassist_transactions_' + (currentUser?.email || 'guest'));
+            if (saved) userTransactions = JSON.parse(saved);
+            updateNav();
+            if (currentUser) refreshDashboard();
+        }
+        
+        function saveUser() { if (currentUser) localStorage.setItem('finassist_user', JSON.stringify(currentUser)); }
+        function saveTransactions() { if (currentUser) localStorage.setItem('finassist_transactions_' + currentUser.email, JSON.stringify(userTransactions)); }
+        
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        function showSection(section) {
+            document.getElementById('homeSection').style.display = section === 'home' ? 'block' : 'none';
+            document.getElementById('pricingSection').style.display = section === 'pricing' ? 'block' : 'none';
+            document.getElementById('aboutSection').style.display = section === 'about' ? 'block' : 'none';
+            document.getElementById('authSection').style.display = section === 'auth' ? 'block' : 'none';
+            document.getElementById('dashboardSection').style.display = section === 'dashboard' ? 'block' : 'none';
+            updateNav();
+            if (section === 'dashboard' && currentUser) refreshDashboard();
+        }
+        
+        function updateNav() {
+            const loggedIn = currentUser !== null;
+            document.getElementById('dashboardLink').style.display = loggedIn ? 'inline' : 'none';
+            document.getElementById('logoutLink').style.display = loggedIn ? 'inline' : 'none';
+            document.getElementById('authLink').style.display = loggedIn ? 'none' : 'inline';
+        }
+        
+        // ============================================================
+        // AUTH
+        // ============================================================
+        function switchAuthTab(tab) {
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+        }
+        
+        function signup() {
+            const name = document.getElementById('signupName').value;
+            const business = document.getElementById('signupBusiness').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            if (!name || !email || !password) { alert('Please fill all fields'); return; }
+            if (localStorage.getItem('finassist_user_' + email)) { alert('User exists. Sign in.'); return; }
+            currentUser = { name, business, email, password, plan: 'starter', trialStart: new Date().toISOString() };
+            saveUser();
+            localStorage.setItem('finassist_user_' + email, JSON.stringify(currentUser));
+            userTransactions = [];
+            saveTransactions();
+            alert('Account created! 7-day free trial started.');
+            showSection('dashboard');
+        }
+        
+        function signupFromPricing(plan) {
+            showSection('auth');
+            alert(`Sign up to start your 7-day free trial on the ${plan.toUpperCase()} plan.`);
+        }
+        
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const userData = localStorage.getItem('finassist_user_' + email);
+            if (!userData) { alert('User not found. Sign up first.'); return; }
+            const user = JSON.parse(userData);
+            if (user.password !== password) { alert('Wrong password'); return; }
+            currentUser = user;
+            userTransactions = JSON.parse(localStorage.getItem('finassist_transactions_' + email) || '[]');
+            showSection('dashboard');
+        }
+        
+        function logout() { currentUser = null; userTransactions = []; showSection('home'); }
+        
+        // ============================================================
+        // DASHBOARD
+        // ============================================================
+        function refreshDashboard() {
+            if (!currentUser) return;
+            document.getElementById('clientName').innerText = currentUser.name;
+            const plans = { starter: 'Starter (R750/month)', growth: 'Growth (R1500/month)', premium: 'Premium (R3000/month)' };
+            document.getElementById('planInfo').innerHTML = `Plan: ${plans[currentUser.plan] || 'Starter'} · 7-day free trial`;
+            refreshTransactionsTable();
+        }
+        
+        function switchDashboardTab(tab) {
+            document.getElementById('uploadTab').style.display = tab === 'upload' ? 'block' : 'none';
+            document.getElementById('transactionsTab').style.display = tab === 'transactions' ? 'block' : 'none';
+            const tabs = document.querySelectorAll('#dashboardSection .tab');
+            tabs.forEach((t, i) => t.classList.toggle('active', (tab === 'upload' && i === 0) || (tab === 'transactions' && i === 1)));
+            if (tab === 'transactions') refreshTransactionsTable();
+        }
+        
+        function refreshTransactionsTable() {
+            const tbody = document.getElementById('transactionsBody');
+            if (!tbody) return;
+            if (!userTransactions.length) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No transactions yet. Upload some receipts!</td></tr>';
+                return;
+            }
+            tbody.innerHTML = userTransactions.map(t => `
+                <tr>
+                    <td>${t.date || '?'}</td>
+                    <td>${t.merchant || '?'}</td>
+                    <td>R${(t.amount || 0).toFixed(2)}</td>
+                    <td>R${(t.vat || 0).toFixed(2)}</td>
+                    <td>${t.category || '?'}</td>
+                    <td><span class="status-badge">AI Processed</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        // ============================================================
+        // AI RECEIPT PROCESSING (CORRECTED)
+        // ============================================================
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        async function processReceiptWithAI(file) {
+            const base64Data = await fileToBase64(file);
+            
+            const prompt = `Extract from this receipt. Return ONLY as comma-separated: date (YYYY-MM-DD), merchant name, total amount in Rands, VAT amount (15% of total if VAT included), category (Office Supplies, Software, Travel, Meals, Fuel, Marketing, Equipment, Other). Example: 2024-01-15,Woolworths,1725,225,Office Supplies`;
+            
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/${GEMINI_MODEL}:generateContent?key=${API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [
+                            { text: prompt },
+                            { inline_data: { mime_type: file.type, data: base64Data } }
+                        ]
+                    }]
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.error) {
+                throw new Error(result.error.message);
+            }
+            
+            const text = result.candidates[0].content.parts[0].text;
+            const parts = text.split(',').map(p => p.trim());
+            
+            return {
+                date: parts[0] || new Date().toISOString().split('T')[0],
+                merchant: parts[1] || 'Unknown',
+                amount: parseFloat(parts[2]) || 0,
+                vat: parseFloat(parts[3]) || 0,
+                category: parts[4] || 'Other'
+            };
+        }
+        
+        async function uploadReceipts(files) {
+            if (!currentUser) { alert('Please sign in first'); return; }
+            
+            const statusDiv = document.getElementById('uploadStatus');
+            statusDiv.innerHTML = '<div class="alert alert-success">🤖 AI processing your receipts...</div>';
+            
+            for (let file of files) {
+                try {
+                    const result = await processReceiptWithAI(file);
+                    const transaction = {
+                        id: Date.now(),
+                        date: result.date,
+                        merchant: result.merchant,
+                        amount: result.amount,
+                        vat: result.vat,
+                        category: result.category,
+                        filename: file.name,
+                        timestamp: new Date().toISOString()
+                    };
+                    userTransactions.unshift(transaction);
+                    saveTransactions();
+                } catch (error) {
+                    console.error('Error:', error);
+                    statusDiv.innerHTML = `<div class="alert alert-error">❌ Failed: ${file.name} - ${error.message}</div>`;
+                    setTimeout(() => { if (statusDiv.innerHTML.includes('Failed')) statusDiv.innerHTML = ''; }, 3000);
+                    return;
+                }
+            }
+            
+            refreshTransactionsTable();
+            statusDiv.innerHTML = `<div class="alert alert-success">✅ ${files.length} receipt(s) processed!</div>`;
+            setTimeout(() => { statusDiv.innerHTML = ''; }, 3000);
+        }
+        
+        // Initialize
+        loadData();
+        showSection('home');
+        
+        console.log('FinAssist AI Ready - Model:', GEMINI_MODEL);
+    </script>
+</body>
+</html>
